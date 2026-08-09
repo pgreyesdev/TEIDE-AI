@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEIDE AI | Predictor de Tráfico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen">
+    
+    <!-- Falsa cabecera institucional para dar estética de portal oficial -->
+    <header class="bg-white border-b border-gray-200 py-3 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="text-blue-900 font-bold text-2xl tracking-tighter">
+                    <span class="text-blue-500">D</span>ATOS ABIERTOS
+                </div>
+                <div class="hidden sm:block text-gray-500 text-sm border-l border-gray-300 pl-3">
+                    Cabildo de Tenerife
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 sm:p-6 mt-6">
+        
+        <!-- Banner de título (Réplica de "Conjuntos de datos") -->
+        <header class="bg-[#eef4f8] py-5 px-6 rounded-t-lg border-b-2 border-blue-200 mb-6 shadow-sm">
+            <h1 class="text-3xl font-bold text-blue-900">TEIDE AI</h1>
+            <p class="text-blue-800 mt-1 font-medium">Predictor inteligente de tráfico para las vías de Tenerife</p>
+        </header>
+
+        <!-- Panel del Formulario -->
+        <section id="predictor-panel" class="bg-white p-6 md:p-8 rounded-lg shadow-sm border border-gray-100">
+            <h2 class="text-xl font-bold text-gray-800 mb-5 border-b border-gray-200 pb-2">
+                Consulta tu ruta
+            </h2>
+            
+            <form id="formulario-prediccion" class="space-y-5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    
+                    <!-- Estación -->
+                    <div>
+                        <label for="estacion" class="block text-sm font-semibold text-gray-700 mb-1">Estación / Tramo</label>
+                        <select id="estacion" name="estacion" required class="w-full border border-gray-300 rounded-md p-2.5 bg-white focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-colors text-gray-700">
+                            <option value="">Selecciona un tramo...</option>
+                            <option value="AÑAZA">AÑAZA</option>
+                            <option value="SAN ISIDRO">SAN ISIDRO</option>
+                        </select>
+                    </div>
+
+                    <!-- Sentido -->
+                    <div>
+                        <label for="sentido" class="block text-sm font-semibold text-gray-700 mb-1">Sentido</label>
+                        <select id="sentido" name="sentido" required class="w-full border border-gray-300 rounded-md p-2.5 bg-white focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-colors text-gray-700">
+                            <option value="">Selecciona el sentido...</option>
+                            <option value="0">Creciente</option>
+                            <option value="1">Decreciente</option>
+                        </select>
+                    </div>
+
+                    <!-- Día -->
+                    <div>
+                        <label for="fecha" class="block text-sm font-semibold text-gray-700 mb-1">Día</label>
+                        <input type="date" id="fecha" name="fecha" required class="w-full border border-gray-300 rounded-md p-2.5 bg-white focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-colors text-gray-700" />
+                    </div>
+
+                    <!-- Hora -->
+                    <div>
+                        <label for="hora" class="block text-sm font-semibold text-gray-700 mb-1">Hora</label>
+                        <input type="time" id="hora" name="hora" required class="w-full border border-gray-300 rounded-md p-2.5 bg-white focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-colors text-gray-700" />
+                    </div>
+                </div>
+
+                <!-- Botón tipo "Pill" -->
+                <div class="pt-4">
+                    <button type="submit" class="bg-[#1a5a96] hover:bg-blue-900 text-white font-semibold py-2.5 px-6 rounded-full transition-colors shadow-sm flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        Calcular Tráfico
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Panel de Resultados (Transformado en formato tarjetas) -->
+        <section id="resultado-panel" style="display: none;" class="mt-6 bg-white border border-blue-200 p-6 rounded-lg shadow-sm relative overflow-hidden">
+            <!-- Barra lateral decorativa azul -->
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-700"></div>
+            
+            <h3 class="text-lg font-bold text-blue-900 mb-4 ml-2">Resultados de la predicción</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ml-2">
+                <div class="bg-gray-50 p-4 border border-gray-200 rounded-md">
+                    <p class="text-sm text-gray-500 font-medium mb-1">Vehículos estimados</p>
+                    <p class="text-3xl font-bold text-gray-800" id="res-vehiculos">-</p>
+                </div>
+                <div class="bg-gray-50 p-4 border border-gray-200 rounded-md">
+                    <p class="text-sm text-gray-500 font-medium mb-1">Nivel de riesgo de atasco</p>
+                    <p class="text-2xl font-bold text-[#1a5a96]" id="res-riesgo">-</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Enlace al Chatbot -->
+        <div class="mt-10 text-center">
+            <a href="/chat.html" class="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-bold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                Acceder al Chatbot IA (Requiere Login)
+            </a>
+        </div>
+    </main>
+
+    <script type="module" src="/src/js/predictor.js"></script>
+</body>
+</html>
