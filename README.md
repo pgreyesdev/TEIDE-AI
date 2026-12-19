@@ -152,4 +152,9 @@ Archivos clave para el despliegue:
 
 ## Licencia
 
-No se ha definido una licencia específica en el repositorio.
+© 2026 Pablo García de los Reyes. Uso **no comercial**.
+
+- **Código**: [PolyForm Noncommercial 1.0.0](LICENSE). Puedes ver, usar y modificar el código
+  para fines no comerciales (estudio, investigación, uso personal, entidades educativas o sin
+  ánimo de lucro). Cualquier uso comercial necesita permiso expreso del autor.
+- **Documentación, imágenes y demás contenidos**: [CC BY-NC 4.0](LICENSE-DOCS.md).
